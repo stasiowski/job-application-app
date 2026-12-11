@@ -36,7 +36,7 @@ export function ApplicationForm() {
       <button
         className="px-3 py-1 
             rounded-md
-            text-white bg-blue-600 hover:bg-blue-700 cursor-pointer"
+            text-white bg-iris-600 hover:bg-iris-700 cursor-pointer"
         onClick={() => {
           handleForm();
         }}

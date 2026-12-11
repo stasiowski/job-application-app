@@ -6,8 +6,13 @@ type UserButtonProps = {
 
 export function UserButton({ handleClick }: UserButtonProps) {
   return (
-    <button className="hover:cursor-pointer" onClick={handleClick}>
-      <CircleUserRound strokeWidth={1.399} size={28} />
+    <button
+      type="button"
+      aria-label="Account"
+      className="cursor-pointer rounded-lg p-2 text-ink-soft transition-colors hover:bg-sunken hover:text-ink"
+      onClick={handleClick}
+    >
+      <CircleUserRound strokeWidth={1.6} size={22} />
     </button>
   );
 }

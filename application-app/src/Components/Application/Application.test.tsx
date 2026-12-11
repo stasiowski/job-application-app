@@ -32,17 +32,16 @@ describe("Application", () => {
   it("opens the delete menu and calls the removal handler", async () => {
     const user = userEvent.setup();
     const handleRemove = vi.fn();
-    const { container } = render(
+    render(
       <Application
         application={application}
         setApplications={vi.fn()}
         handleRemove={handleRemove}
       />,
     );
-    const menuToggle = container.querySelector("li > div:last-child > div");
-
-    expect(menuToggle).not.toBeNull();
-    await user.click(menuToggle!);
+    await user.click(
+      screen.getByRole("button", { name: "Options for Frontend Engineer" }),
+    );
     await user.click(screen.getByRole("button", { name: "Delete" }));
 
     expect(handleRemove).toHaveBeenCalledWith(application.id);
@@ -50,16 +49,16 @@ describe("Application", () => {
 
   it("closes the delete menu after an outside click", async () => {
     const user = userEvent.setup();
-    const { container } = render(
+    render(
       <Application
         application={application}
         setApplications={vi.fn()}
         handleRemove={vi.fn()}
       />,
     );
-    const menuToggle = container.querySelector("li > div:last-child > div");
-
-    await user.click(menuToggle!);
+    await user.click(
+      screen.getByRole("button", { name: "Options for Frontend Engineer" }),
+    );
     expect(screen.getByRole("button", { name: "Delete" })).toBeInTheDocument();
 
     fireEvent.mouseDown(document.body);

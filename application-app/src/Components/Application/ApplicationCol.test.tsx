@@ -71,19 +71,17 @@ describe("ApplicationCol", () => {
 
     expect(screen.getByText("Frontend Engineer")).toBeInTheDocument();
     expect(screen.getByText("Product Designer")).toBeInTheDocument();
-    expect(screen.getByText("Applied")).toBeInTheDocument();
-    expect(screen.getByText("Saved")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Applied" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Saved" })).toBeInTheDocument();
   });
 
   it("removes an application from the service and the rendered list", async () => {
     const user = userEvent.setup();
     render(<ApplicationColHarness />);
 
-    const card = screen.getByText("Frontend Engineer").closest("li");
-    const menuToggle = card?.querySelector("div.rounded-full");
-    expect(menuToggle).not.toBeNull();
-
-    await user.click(menuToggle!);
+    await user.click(
+      screen.getByRole("button", { name: "Options for Frontend Engineer" }),
+    );
     await user.click(screen.getByRole("button", { name: "Delete" }));
 
     await waitFor(() => {

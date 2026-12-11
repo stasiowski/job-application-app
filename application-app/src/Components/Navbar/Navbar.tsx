@@ -1,3 +1,4 @@
+import { Briefcase } from "lucide-react";
 import { RightNavbar } from "./RightNavbar";
 import type { StatusProps } from "../../Types/StatusesType";
 import type { UserType } from "../../Types/UserType";
@@ -17,8 +18,13 @@ export function Navbar({
   setApplications,
 }: NavbarProps) {
   return (
-    <div className="flex w-full items-center justify-between text-2xl font-light">
-      <span>Job Tracker</span>
+    <nav className="flex w-full items-center justify-between gap-4">
+      <div className="flex items-center gap-2.5">
+        <div className="rounded-lg bg-iris-600 p-1.5 text-white">
+          <Briefcase size={18} strokeWidth={1.75} />
+        </div>
+        <span className="font-display text-lg font-semibold">Job Tracker</span>
+      </div>
 
       <RightNavbar
         statuses={statuses}
@@ -27,6 +33,6 @@ export function Navbar({
         setUser={setUser}
         setApplications={setApplications}
       />
-    </div>
+    </nav>
   );
 }

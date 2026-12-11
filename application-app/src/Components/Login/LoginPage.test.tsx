@@ -35,7 +35,7 @@ describe("LoginPage", () => {
 
     await userInteraction.type(screen.getByPlaceholderText("Username"), "test-user");
     await userInteraction.type(screen.getByPlaceholderText("Password"), "password");
-    await userInteraction.click(screen.getByRole("button", { name: "Log In" }));
+    await userInteraction.click(screen.getByRole("button", { name: "Log in" }));
 
     expect(login).toHaveBeenCalledWith({
       username: "test-user",
@@ -46,7 +46,7 @@ describe("LoginPage", () => {
     expect(localStorage.getItem("user")).toBe(JSON.stringify(user));
   });
 
-  it("reveals the sign-up form when requested", async () => {
+  it("switches to the sign-up form when requested", async () => {
     const userInteraction = userEvent.setup();
     render(
       <MemoryRouter>
@@ -54,9 +54,32 @@ describe("LoginPage", () => {
       </MemoryRouter>,
     );
 
-    await userInteraction.click(screen.getByText("Sign Up!", { selector: "a" }));
+    await userInteraction.click(screen.getByRole("tab", { name: "Sign up" }));
 
-    expect(screen.getByText("Sign Up", { selector: "span" })).toBeInTheDocument();
-    expect(screen.getAllByPlaceholderText("Username")).toHaveLength(2);
+    expect(
+      screen.getByRole("heading", { name: "Create your account" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Create account" }),
+    ).toBeInTheDocument();
+  });
+
+  it("shows an error when the credentials are rejected", async () => {
+    vi.mocked(login).mockRejectedValueOnce(new Error("401"));
+    const userInteraction = userEvent.setup();
+    render(
+      <MemoryRouter>
+        <LoginPage setUser={vi.fn()} user={null} />
+      </MemoryRouter>,
+    );
+
+    await userInteraction.type(screen.getByPlaceholderText("Username"), "test-user");
+    await userInteraction.type(screen.getByPlaceholderText("Password"), "wrong");
+    await userInteraction.click(screen.getByRole("button", { name: "Log in" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "don't match",
+    );
+    expect(localStorage.getItem("user")).toBeNull();
   });
 });

@@ -24,22 +24,20 @@ export function AddApplicationFormRow({
   }
 
   return (
-    <div className="flex flex-col">
-      <div className="flex flex-col gap-1">
-        <div className="flex">
-          <label className="text-[20px]" htmlFor={`${title}`}>
-            {title}
-          </label>
-          <span className="text-red-600 ml-1">*</span>
-        </div>
-        <InputType
-          title={title}
-          placeholder={placeholder}
-          type={type}
-          value={value}
-          onChange={onChange}
-        />
-      </div>
+    <div className="flex flex-col gap-1.5">
+      <label className="text-sm font-medium" htmlFor={title}>
+        {title}
+        <span aria-hidden="true" className="ml-0.5 text-danger">
+          *
+        </span>
+      </label>
+      <InputType
+        title={title}
+        placeholder={placeholder}
+        type={type}
+        value={value}
+        onChange={onChange}
+      />
     </div>
   );
 }

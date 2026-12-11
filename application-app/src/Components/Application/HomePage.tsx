@@ -29,21 +29,37 @@ export function HomePage({
   });
 
   return (
-    <div className="p-6 relative min-h-screen font-Inter flex flex-col gap-4 bg-slate-100 text-slate-900">
-      <Navbar
-        statuses={statuses}
-        setStatuses={setStatuses}
-        user={user}
-        setUser={setUser}
-        setApplications={setApplications}
-      />
-      <hr className="w-screen relative left-1/2 -translate-x-1/2 border-t border-slate-300" />
-      <RenderCol
-        applications={applications}
-        setApplications={setApplications}
-        statuses={statuses}
-        setStatuses={setStatuses}
-      />
+    <div className="flex min-h-screen flex-col bg-canvas text-ink">
+      {/* Don't add backdrop-blur here, it breaks the Add application panel */}
+      <header className="sticky top-0 z-40 border-b border-line bg-surface">
+        <div className="px-4 py-3 sm:px-6">
+          <Navbar
+            statuses={statuses}
+            setStatuses={setStatuses}
+            user={user}
+            setUser={setUser}
+            setApplications={setApplications}
+          />
+        </div>
+      </header>
+      <main className="flex flex-1 flex-col gap-5 px-4 py-6 sm:px-6">
+        <div>
+          <h1 className="font-display text-2xl font-bold tracking-tight">
+            {user?.username ? `${user.username}'s applications` : "Your applications"}
+          </h1>
+          <p className="mt-1 text-sm text-ink-soft">
+            {applications.length === 0
+              ? "Nothing tracked yet. Add your first application to start your board."
+              : `${applications.length} tracked across your pipeline.`}
+          </p>
+        </div>
+        <RenderCol
+          applications={applications}
+          setApplications={setApplications}
+          statuses={statuses}
+          setStatuses={setStatuses}
+        />
+      </main>
     </div>
   );
 }

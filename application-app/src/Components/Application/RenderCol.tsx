@@ -14,7 +14,7 @@ export function RenderCol({
   setStatuses,
 }: RenderColProps) {
   return (
-    <div className="flex flex-1 justify-start gap-3">
+    <div className="-mx-4 flex flex-1 items-start gap-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6">
       {Object.keys(statuses).map((status: string) => (
         <ApplicationCol
           key={status}

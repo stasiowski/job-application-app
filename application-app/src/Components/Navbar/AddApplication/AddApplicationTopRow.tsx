@@ -7,23 +7,25 @@ export function AddApplicationTopRow({
   setOpenMenu: React.Dispatch<React.SetStateAction<OpenMenu>>;
 }) {
   return (
-    <div className="top-bar px-6">
-      <div className="justify-between flex items-center px-4 py-3 rounded-lg bg-slate-100 text-slate-900">
-        <div className="flex items-center gap-4">
-          <div className="icon bg-blue-500 p-1.5 rounded-3xl">
-            <Briefcase size={30} strokeWidth={1.5} color="#ffffff" />
-          </div>
-          <span className="font-light">Add Application</span>
+    <div className="flex items-center justify-between border-b border-line px-6 py-4">
+      <div className="flex items-center gap-3">
+        <div className="rounded-xl bg-iris-50 p-2 text-iris-600">
+          <Briefcase size={20} strokeWidth={1.75} />
         </div>
-        <button
-          onClick={() => {
-            setOpenMenu(null);
-          }}
-          className="p-2 cursor-pointer"
-        >
-          <X size={30} strokeWidth={1.2} />
-        </button>
+        <h2 id="add-application-title" className="font-display text-xl font-semibold">
+          Add application
+        </h2>
       </div>
+      <button
+        type="button"
+        aria-label="Close"
+        onClick={() => {
+          setOpenMenu(null);
+        }}
+        className="cursor-pointer rounded-lg p-2 text-ink-soft transition-colors hover:bg-sunken hover:text-ink"
+      >
+        <X size={20} strokeWidth={1.75} />
+      </button>
     </div>
   );
 }

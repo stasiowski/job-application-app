@@ -7,11 +7,13 @@ type AddButtonProps = {
 export function AddButton({ handleClick }: AddButtonProps) {
   return (
     <button
+      type="button"
       onClick={handleClick}
-      className="flex items-center gap-1 text-white text-sm font-normal px-2.5 py-1.5 cursor-pointer bg-blue-500 hover:bg-blue-600 rounded-lg"
+      className="flex cursor-pointer items-center gap-1.5 rounded-lg bg-iris-600 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-iris-700"
     >
-      <Plus color="#ffffff" />
-      Add Application
+      <Plus size={16} strokeWidth={2.25} />
+      <span className="hidden sm:inline">Add application</span>
+      <span className="sm:hidden">Add</span>
     </button>
   );
 }

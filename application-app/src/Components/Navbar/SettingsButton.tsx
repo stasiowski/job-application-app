@@ -5,8 +5,13 @@ type SettingsButtonProps = {
 };
 export function SettingsButton({ handleClick }: SettingsButtonProps) {
   return (
-    <button className="hover:cursor-pointer" onClick={handleClick}>
-      <Settings2 size={32} strokeWidth={1.2} />
+    <button
+      type="button"
+      aria-label="Board settings"
+      className="cursor-pointer rounded-lg p-2 text-ink-soft transition-colors hover:bg-sunken hover:text-ink"
+      onClick={handleClick}
+    >
+      <Settings2 size={22} strokeWidth={1.6} />
     </button>
   );
 }
