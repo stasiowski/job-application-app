@@ -40,6 +40,11 @@ function column(name: string) {
   return screen.getByRole("region", { name });
 }
 
+// Waits for the column to appear (use right after logging in)
+function findColumn(name: string) {
+  return screen.findByRole("region", { name });
+}
+
 function signInAs(username: string) {
   localStorage.setItem(
     "user",
@@ -72,7 +77,7 @@ describe("authentication", () => {
     await user.type(screen.getByLabelText("Password"), "correct-horse");
     await user.click(screen.getByRole("button", { name: "Log in" }));
 
-    const card = await within(column("Interview")).findByText(
+    const card = await within(await findColumn("Interview")).findByText(
       "Frontend Engineer",
     );
     expect(card).toBeInTheDocument();
@@ -115,11 +120,14 @@ describe("authentication", () => {
       await screen.findByRole("heading", { name: "grace's applications" }),
     ).toBeInTheDocument();
     expect(db.users.get("grace")).toBe("hopper-1906");
-    expect(db.requests.map((r) => `${r.method} ${r.path}`)).toEqual([
-      "POST /api/users",
-      "POST /api/login",
-      "GET /api/applications",
-    ]);
+    // The board can show before the list request is sent, so wait for it
+    await waitFor(() =>
+      expect(db.requests.map((r) => `${r.method} ${r.path}`)).toEqual([
+        "POST /api/users",
+        "POST /api/login",
+        "GET /api/applications",
+      ]),
+    );
     expect(screen.getAllByText("No applications here yet")).toHaveLength(5);
   });
 
