@@ -57,6 +57,39 @@ job-application-app/
 └── .gitignore
 ```
 
+## Backend Configuration
+
+Create `backend/.env` with:
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `MONGODB_URI` | yes | MongoDB connection string |
+| `SECRET` | yes | Signs login tokens. The server refuses to start without it. Use a long random value. |
+| `PORT` | no | Defaults to `3001` |
+| `TRUST_PROXY` | no | Set to `1` when deployed behind a hosting proxy (Render, Fly, Heroku) so rate limiting sees real client IPs. Leave unset otherwise. |
+| `AUTH_RATE_LIMIT` | no | Login/sign-up attempts allowed per IP per 15 minutes. Defaults to `20`. |
+
+## Security
+
+- Every `/api/applications` route requires a valid token, and users can only read, change or delete their own applications.
+- Sign-up validates usernames (3–30 letters, numbers, `.`, `-`, `_`) and passwords (8–72 characters).
+- Login and sign-up are rate limited per IP.
+- Security headers (including a Content Security Policy) are set with `helmet`, and request bodies are capped at 10 kB.
+
+## Backend Tests
+
+API integration tests run the real Express app against a throwaway in-memory MongoDB (no `.env` needed):
+
+```bash
+cd backend
+npm install
+npm test               # or: npm run test:coverage
+```
+
+## Continuous Integration
+
+`.github/workflows/ci.yml` runs on every push to `main` and every pull request: frontend lint, type check, tests with coverage and build, plus the backend API tests. The frontend coverage report is uploaded as a build artifact.
+
 ## Frontend Tests
 
 The frontend uses Vitest, React Testing Library, and jsdom for component tests. From the `application-app/` directory, install dependencies and run the test suite:
@@ -72,4 +105,4 @@ Run tests in watch mode during development with:
 npm run test:watch
 ```
 
-Tests live alongside the components they cover under `src/Components/`. The current suite covers application cards, application forms, status columns, and the login page.
+Unit tests live alongside the components they cover under `src/Components/`. Integration tests in `src/test/integration/` render the whole app and fake only the API (with MSW), covering login, sign-up, adding, deleting and filtering applications. Run `npm run test:coverage` for a coverage report.

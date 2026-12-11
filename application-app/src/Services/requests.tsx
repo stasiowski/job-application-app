@@ -12,7 +12,11 @@ const api = axios.create({
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
+    // Skip login, a wrong password also returns 401
+    if (
+      error.response?.status === 401 &&
+      !error.config?.url?.startsWith("/login")
+    ) {
       localStorage.removeItem("user");
       window.location.href = "/login";
     }
@@ -23,7 +27,7 @@ api.interceptors.response.use(
 
 // Store the JWT in memory so every authenticated request can reuse it.
 export function setToken(newToken: string | null) {
-  token = `Bearer ${newToken}`;
+  token = newToken ? `Bearer ${newToken}` : null;
 }
 
 // Fetch the current user's application board from the backend.
@@ -31,7 +35,7 @@ export async function getAll() {
   const config = {
     headers: { Authorization: token },
   };
-  const response = await axios.get("/api/applications", config);
+  const response = await api.get("/applications", config);
   return response.data;
 }
 
@@ -40,13 +44,16 @@ export async function create(application: newApplicationType) {
   const config = {
     headers: { Authorization: token },
   };
-  const response = await axios.post("/api/applications", application, config);
+  const response = await api.post("/applications", application, config);
   return response.data;
 }
 
 // Remove a specific application by id.
 export async function remove(applicationid: string) {
-  const response = await axios.delete(`/api/applications/${applicationid}`);
+  const config = {
+    headers: { Authorization: token },
+  };
+  const response = await api.delete(`/applications/${applicationid}`, config);
   return response.data;
 }
 
@@ -55,7 +62,7 @@ export async function login(credentials: {
   password: string;
   username: string;
 }) {
-  const response = await axios.post("/api/login", credentials);
+  const response = await api.post("/login", credentials);
   return response.data;
 }
 
@@ -64,6 +71,6 @@ export async function register(credentials: {
   username: string;
   password: string;
 }) {
-  const response = await axios.post("/api/users", credentials);
+  const response = await api.post("/users", credentials);
   return response.data;
 }

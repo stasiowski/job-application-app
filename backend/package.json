@@ -8,13 +8,21 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "build:ui": "rm -rf dist && cd ../application-app && npm run build && cp -r dist ../backend"
+    "build:ui": "rm -rf dist && cd ../application-app && npm run build && cp -r dist ../backend",
+    "test": "NODE_ENV=test node --test --test-concurrency=1 \"tests/**/*.test.js\"",
+    "test:coverage": "NODE_ENV=test node --test --test-concurrency=1 --experimental-test-coverage --test-coverage-exclude=\"tests/**\" --test-coverage-exclude=\"node_modules/**\" \"tests/**/*.test.js\""
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
     "dotenv": "^18.0.5",
     "express": "^5.2.1",
+    "express-rate-limit": "8.7.5",
+    "helmet": "8.3.0",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.11.0"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^12.0.0",
+    "supertest": "^7.3.2"
   }
 }

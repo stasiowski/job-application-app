@@ -6,6 +6,9 @@ type InputTypeProps = {
   onChange: (value: string) => void;
 };
 
+const fieldClass =
+  "w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-ink placeholder:text-ink-soft/70 transition-colors focus:border-iris-500 focus:outline-none focus:ring-4 focus:ring-iris-100";
+
 // returns the rendering of the input element, can either be text | select | date input based on their types
 export function InputType({
   title,
@@ -14,20 +17,14 @@ export function InputType({
   value,
   onChange,
 }: InputTypeProps) {
-  function handleChange(value: string) {
-    onChange(value);
-  }
-
   if (type === "select") {
     return (
       <select
-        id="status"
+        id={title}
         required={true}
         value={value}
-        onChange={(event) => {
-          handleChange(event.target.value);
-        }}
-        className="border bg-white text-[19px] border-slate-500 shadow-sm rounded-md px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500"
+        onChange={(event) => onChange(event.target.value)}
+        className={fieldClass}
       >
         <option value="">Select a status</option>
         <option value="Saved">Saved</option>
@@ -40,15 +37,13 @@ export function InputType({
   }
   return (
     <input
-      id={`${title}`}
-      className="border bg-white text-[19px] border-slate-500 shadow-sm rounded-md px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500"
-      type={`${type}`}
-      placeholder={`${placeholder}`}
+      id={title}
+      className={fieldClass}
+      type={type}
+      placeholder={placeholder}
       required={true}
       value={value}
-      onChange={(event) => {
-        handleChange(event.target.value);
-      }}
+      onChange={(event) => onChange(event.target.value)}
     />
   );
 }

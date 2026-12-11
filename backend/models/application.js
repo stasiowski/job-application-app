@@ -2,16 +2,19 @@ const mongoose = require("mongoose");
 
 mongoose.set("strictQuery", false);
 
-// Each application record stores a job application and links it to the owning user.
+const STATUSES = ["Saved", "Applied", "Interview", "Offered", "Rejected"];
+
+// A job application, linked to the user who owns it.
 const applicationSchema = new mongoose.Schema({
-  title: String,
-  company: String,
-  date: Date,
-  status: String,
-  location: String,
+  title: { type: String, required: true, trim: true, maxlength: 200 },
+  company: { type: String, required: true, trim: true, maxlength: 200 },
+  date: { type: Date, required: true },
+  status: { type: String, required: true, enum: STATUSES },
+  location: { type: String, trim: true, maxlength: 200 },
   user: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "User",
+    required: true,
   },
 });
 
@@ -24,3 +27,4 @@ applicationSchema.set("toJSON", {
 });
 
 module.exports = mongoose.model("Application", applicationSchema);
+module.exports.STATUSES = STATUSES;

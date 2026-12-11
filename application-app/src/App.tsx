@@ -23,12 +23,10 @@ function App() {
       const user = JSON.parse(userJSON);
       setUser(user);
       setToken(user.token);
-      console.log(`user:${user.username}, token:${user.token}`);
 
       getAll()
         .then((data) => {
           data = dateConvert(data);
-          console.log(data);
           setApplications(data);
         })
         .catch((error) => {

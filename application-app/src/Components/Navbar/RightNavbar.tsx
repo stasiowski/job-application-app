@@ -22,6 +22,7 @@ export type OpenMenu = "settings" | "account" | "addApplication" | null;
 export function RightNavbar({
   statuses,
   setStatuses,
+  user,
   setUser,
   setApplications,
 }: RightNavbarProps) {
@@ -49,8 +50,8 @@ export function RightNavbar({
   }
 
   return (
-    <div ref={navbarRef} className="flex items-center gap-3">
-      <div className="flex">
+    <div ref={navbarRef} className="flex items-center gap-1.5">
+      <div className="mr-1.5 flex">
         <AddButton
           handleClick={() => {
             toggleMenu("addApplication");
@@ -73,13 +74,13 @@ export function RightNavbar({
           <SettingsDropdown statuses={statuses} setStatuses={setStatuses} />
         )}
       </div>
-      <div ref={navbarRef} className="relative flex">
+      <div className="relative flex">
         <UserButton
           handleClick={() => {
             toggleMenu("account");
           }}
         />
-        {openMenu === "account" && <AccountDropdown setUser={setUser} />}
+        {openMenu === "account" && <AccountDropdown user={user} setUser={setUser} />}
       </div>
     </div>
   );
