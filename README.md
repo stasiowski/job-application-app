@@ -1,4 +1,4 @@
-# Job Application App
+<img width="1709" height="896" alt="image" src="https://github.com/user-attachments/assets/5d577df6-7289-4d8d-bf15-08ec7a05d575" /># Job Application App
 
 A full-stack job application tracker for managing applications, tracking their status, and logging in as a user.
 
@@ -9,7 +9,7 @@ This project contains:
 
 ## Live Demo
 
-<img width="1709" height="895" alt="image" src="https://github.com/user-attachments/assets/9c201d6d-8aeb-4dfe-a6f3-ee6f07945737" />
+<img width="1709" height="896" alt="image" src="https://github.com/user-attachments/assets/8b53c09c-d0c2-482c-9c35-1c7e2b83e467" />
 
 [Demo](https://job-application-app-b5dt.onrender.com)
 
