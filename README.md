@@ -1,4 +1,4 @@
-<img width="1709" height="896" alt="image" src="https://github.com/user-attachments/assets/5d577df6-7289-4d8d-bf15-08ec7a05d575" /># Job Application App
+# Job Application App
 
 A full-stack job application tracker for managing applications, tracking their status, and logging in as a user.
 
