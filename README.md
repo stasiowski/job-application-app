@@ -62,19 +62,6 @@ job-application-app/
 ├── README.md                # This file
 └── .gitignore
 ```
-
-## Backend Configuration
-
-Create `backend/.env` with:
-
-| Variable | Required | Purpose |
-| --- | --- | --- |
-| `MONGODB_URI` | yes | MongoDB connection string |
-| `SECRET` | yes | Signs login tokens. The server refuses to start without it. Use a long random value. |
-| `PORT` | no | Defaults to `3001` |
-| `TRUST_PROXY` | no | Set to `1` when deployed behind a hosting proxy (Render, Fly, Heroku) so rate limiting sees real client IPs. Leave unset otherwise. |
-| `AUTH_RATE_LIMIT` | no | Login/sign-up attempts allowed per IP per 15 minutes. Defaults to `20`. |
-
 ## Security
 
 - Every `/api/applications` route requires a valid token, and users can only read, change or delete their own applications.
