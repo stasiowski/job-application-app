@@ -1,0 +1,24 @@
+services:
+  app:
+    build: . # build from your Dockerfile
+    image: job-tracker
+    ports:
+      - "3001:3001"
+    env_file: backend/.env # same .env as step 6
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/jobtracker # use the local database instead
+    depends_on:
+      mongo:
+        condition: service_healthy # wait until the database is ready
+
+  mongo:
+    image: mongo:8 # official MongoDB image, nothing to build
+    volumes:
+      - mongo-data:/data/db # keep data when the container stops
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  mongo-data:
